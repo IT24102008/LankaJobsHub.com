@@ -118,6 +118,23 @@ public class JobService {
                 .collect(Collectors.toList());
     }
 
+    public List<Job> findJobs(String keyword, String location, JobType jobType, ExperienceLevel experienceLevel) {
+        String searchTerm = keyword != null ? keyword.trim().toLowerCase() : null;
+        String locTerm = location != null ? location.trim().toLowerCase() : null;
+
+        return jobs.values().stream()
+                .filter(Job::isActive)
+                .filter(job -> searchTerm == null || searchTerm.isEmpty() ||
+                        job.getTitle().toLowerCase().contains(searchTerm) ||
+                        job.getDescription().toLowerCase().contains(searchTerm) ||
+                        job.getRequirements().toLowerCase().contains(searchTerm))
+                .filter(job -> locTerm == null || locTerm.isEmpty() ||
+                        (job.getLocation() != null && job.getLocation().toLowerCase().contains(locTerm)))
+                .filter(job -> jobType == null || job.getJobType() == jobType)
+                .filter(job -> experienceLevel == null || job.getExperienceLevel() == experienceLevel)
+                .collect(Collectors.toList());
+    }
+
     public Job updateJob(Job job) {
         Job existing = jobs.get(job.getId());
         if (existing != null) {

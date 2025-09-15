@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,6 +93,7 @@
                                         Edit Job
                                     </a>
                                     <form action="/lankajobshub/jobs/${job.id}/delete" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this job?')">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                                         <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 text-sm">
                                             Delete Job
                                         </button>
@@ -184,7 +186,7 @@
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">Posted By</h3>
                     <div class="flex items-center">
                         <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                            <span class="text-blue-600 font-semibold">${job.postedBy.email.charAt(0).toUpperCase()}</span>
+                            <span class="text-blue-600 font-semibold">${fn:toUpperCase(fn:substring(job.postedBy.email,0,1))}</span>
                         </div>
                         <div class="ml-3">
                             <p class="font-medium text-gray-900">${job.postedBy.email}</p>

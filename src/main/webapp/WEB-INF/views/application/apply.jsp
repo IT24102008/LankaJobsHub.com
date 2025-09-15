@@ -53,6 +53,7 @@
             </c:if>
             
             <form action="/lankajobshub/applications/apply/${job.id}" method="post" class="space-y-6">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                 <div>
                     <label for="coverLetter" class="block text-sm font-medium text-gray-700 mb-2">Cover Letter *</label>
                     <textarea id="coverLetter" name="coverLetter" rows="6" required

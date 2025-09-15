@@ -33,6 +33,7 @@
             </c:if>
             
             <form class="mt-8 space-y-6" action="/lankajobshub/users/login" method="POST">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                 <div class="rounded-md shadow-sm -space-y-px">
                     <div>
                         <label for="email" class="sr-only">Email address</label>

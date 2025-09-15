@@ -20,6 +20,7 @@
     </c:if>
 
     <form action="${pageContext.request.contextPath}/users/profile/edit" method="post" class="space-y-4">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
         <div>
             <label class="block text-sm text-gray-600">Full name</label>
             <input type="text" name="fullName" value="${user.fullName}" class="mt-1 w-full border rounded px-3 py-2" />
@@ -51,6 +52,35 @@
             <a href="${pageContext.request.contextPath}/users/profile" class="ml-2 px-4 py-2 bg-gray-200 rounded">Cancel</a>
         </div>
     </form>
+
+    <!-- Upload sections -->
+    <div class="mt-10 space-y-6">
+        <div class="bg-white p-4 rounded shadow">
+            <h2 class="font-semibold mb-2">Profile photo</h2>
+            <c:if test="${not empty user.profilePhotoPath}">
+                <p class="text-sm mb-2">Current: <span class="text-gray-700">${user.profilePhotoPath}</span></p>
+            </c:if>
+            <form action="${pageContext.request.contextPath}/upload/profile-photo" method="post" enctype="multipart/form-data" class="flex items-center space-x-2">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+                <input type="file" name="file" accept=".jpg,.jpeg,.png,.gif" class="border px-3 py-2 rounded" required />
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Upload</button>
+            </form>
+            <p class="text-xs text-gray-500 mt-2">Allowed: JPG, JPEG, PNG, GIF • Max 2MB</p>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+            <h2 class="font-semibold mb-2">Resume</h2>
+            <c:if test="${not empty user.resumePath}">
+                <p class="text-sm mb-2">Current: <span class="text-gray-700">${user.resumePath}</span></p>
+            </c:if>
+            <form action="${pageContext.request.contextPath}/upload/resume" method="post" enctype="multipart/form-data" class="flex items-center space-x-2">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+                <input type="file" name="file" accept=".pdf,.doc,.docx" class="border px-3 py-2 rounded" required />
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Upload</button>
+            </form>
+            <p class="text-xs text-gray-500 mt-2">Allowed: PDF, DOC, DOCX • Max 2MB</p>
+        </div>
+    </div>
 </div>
 </body>
 </html>

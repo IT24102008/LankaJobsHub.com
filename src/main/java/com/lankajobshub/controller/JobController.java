@@ -30,19 +30,7 @@ public class JobController {
                           @RequestParam(required = false) JobType jobType,
                           @RequestParam(required = false) ExperienceLevel experienceLevel) {
         
-        List<Job> jobs;
-        
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            jobs = jobService.searchJobs(keyword);
-        } else if (location != null && !location.trim().isEmpty()) {
-            jobs = jobService.findByLocation(location);
-        } else if (jobType != null) {
-            jobs = jobService.findByJobType(jobType);
-        } else if (experienceLevel != null) {
-            jobs = jobService.findByExperienceLevel(experienceLevel);
-        } else {
-            jobs = jobService.findAllActiveJobs();
-        }
+        List<Job> jobs = jobService.findJobs(keyword, location, jobType, experienceLevel);
         
         model.addAttribute("jobs", jobs);
         model.addAttribute("jobTypes", JobType.values());

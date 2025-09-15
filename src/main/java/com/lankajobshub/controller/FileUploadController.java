@@ -2,6 +2,7 @@ package com.lankajobshub.controller;
 
 import com.lankajobshub.model.User;
 import com.lankajobshub.service.FileUploadService;
+import com.lankajobshub.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,6 +20,9 @@ public class FileUploadController {
 
     @Autowired
     private FileUploadService fileUploadService;
+
+    @Autowired
+    private UserService userService;
 
     @PostMapping("/resume")
     @ResponseBody
@@ -45,6 +49,11 @@ public class FileUploadController {
             }
 
             String filePath = fileUploadService.uploadResume(file, user.getId());
+
+            // Persist to user and refresh session
+            user.setResumePath(filePath);
+            User saved = userService.updateUser(user);
+            session.setAttribute("user", saved);
             
             response.put("success", true);
             response.put("message", "Resume uploaded successfully");
@@ -88,6 +97,11 @@ public class FileUploadController {
             }
 
             String filePath = fileUploadService.uploadProfilePhoto(file, user.getId());
+
+            // Persist to user and refresh session
+            user.setProfilePhotoPath(filePath);
+            User saved = userService.updateUser(user);
+            session.setAttribute("user", saved);
             
             response.put("success", true);
             response.put("message", "Profile photo uploaded successfully");

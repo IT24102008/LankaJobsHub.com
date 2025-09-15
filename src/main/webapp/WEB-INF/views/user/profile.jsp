@@ -50,6 +50,28 @@
                 <div class="text-gray-500 text-sm">GitHub</div>
                 <a class="text-blue-600" href="${u.githubUrl}" target="_blank">${u.githubUrl}</a>
             </div>
+            <div>
+                <div class="text-gray-500 text-sm">Profile photo</div>
+                <c:choose>
+                    <c:when test="${not empty u.profilePhotoPath}">
+                        <img class="h-24 w-24 rounded object-cover border" src="${pageContext.request.contextPath}/${u.profilePhotoPath}" alt="Profile photo"/>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="text-gray-500 text-sm">No photo uploaded</span>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+            <div>
+                <div class="text-gray-500 text-sm">Resume</div>
+                <c:choose>
+                    <c:when test="${not empty u.resumePath}">
+                        <a class="text-blue-600" href="${pageContext.request.contextPath}/${u.resumePath}" target="_blank">View Resume</a>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="text-gray-500 text-sm">No resume uploaded</span>
+                    </c:otherwise>
+                </c:choose>
+            </div>
         </div>
 
         <div class="pt-4">

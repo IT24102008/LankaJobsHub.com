@@ -37,6 +37,7 @@
             </c:if>
             
             <form action="/lankajobshub/jobs/${job.id}/edit" method="post" class="space-y-6">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
