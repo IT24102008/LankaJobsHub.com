@@ -1,0 +1,162 @@
+LankaJobsHub.com
+
+
+Web-based Recruitment Company System web based application.
+
+recruitment manager, HR assistant, IT officer, client relations executive, job seeker, company hiring manager
+
+￼
+
+Stakeholder	Role in the System	Goals / Expectations
+1. Recruitment Manager	Oversees all recruitment operations and manages recruiter team	Streamlined job posting process, detailed applicant analytics, team performance tracking
+2. HR Assistant	Supports recruiters with posting jobs, filtering candidates, and communication	Simple UI for posting jobs, managing responses, and sending interview invites
+3. IT Officer	Maintains system stability, performs updates, ensures security	Secure, scalable system; error-free performance; easy admin access for system logs
+4. Client Relations Executive	Manages communication with client companies and ensures satisfaction	Dashboard for tracking company hiring activity, timely alerts, communication tools
+5. Job Seeker	Uses platform to find and apply for jobs	Easy registration, resume upload, job search, application tracking, privacy
+6. Company Hiring Manager	Represents external company posting jobs, reviews applicants	Simple job posting, filtered candidate access, status updates, interview scheduling
+
+1. Recruitment Manager – Job Post Approvals
+
+Module: JobPostApprovalModule
+	•	
+￼
+Create: Approve & publish a new job post to the listings.
+	•	Read: View pending, approved, and rejected job posts.
+	•	Update: Change approval status (e.g., approve → reject).
+	•	Delete: Remove an approved job post from listings.
+
+⸻
+
+2. HR Assistant – Candidate Interview Schedules
+
+Module: InterviewScheduleModule
+	•	Create: Add a new interview schedule for a candidate.
+	•	Read: View upcoming and past interview schedules.
+	•	Update: Change interview date, time, or interviewer.
+	•	Delete: Cancel an interview schedule.
+
+⸻
+
+3. IT Officer – User Accounts
+
+Module: UserAccountModule
+	•	Create: Register a new system user account.
+	•	Read: View list of all registered system users.
+	•	Update: Modify user details (e.g., email, password).
+	•	Delete: Deactivate or permanently remove a user account.
+
+⸻
+
+4. Client Relations Executive – Employer Company Profiles
+
+Module: CompanyProfileModule
+	•	Create: Add a new company profile to the system.
+	•	Read: View company profile details and status.
+	•	Update: Edit company information (e.g., contact person, address).
+	•	Delete: Remove a company profile from the database.
+
+⸻
+
+5. Company Hiring Manager – Job Postings
+
+Module: JobPostingModule
+	•	Create: Post a new job opening.
+	•	Read: View all job postings they have created.
+	•	Update: Edit job posting details (e.g., title, description).
+	•	Delete: Remove a job posting from the system.
+
+⸻
+
+6. Job Seeker – Profile & Applications (Indirect via Application Layer)
+
+Module: UserProfileAndApplicationModule
+	•	Create: Create a personal profile, upload CV, submit a job application.
+	•	Read: View available job listings and personal application history.
+	•	Update: Edit personal profile details or withdraw an application.
+	•	Delete: Remove personal profile or delete an application.
+
+(Job Seeker CRUD operations are validated and processed by the application layer before interacting with the database.)
+
+⸻
+
+If you want, I can now map these CRUD modules to the database tables so you get a complete role-to-database access matrix that shows exactly which module touches which table. This would be perfect for both system design and documentation.
+
+Based on the files I've reviewed, here's a comprehensive overview of what we've built so far in the RecruitPro Web-Based Recruitment System:
+🏗️ System Architecture & Foundation
+1. Blink SDK Integration
+* Authentication System: Fully integrated Blink SDK with JWT-based authentication
+* Database Operations: Connected to SQL database with tables for candidates, companies, interviews, job applications, job postings, and users
+* Project Configuration: Set up with project ID web-based-recruitment-system-23us1xik
+2. Tech Stack
+* Frontend: React 19 + TypeScript + Vite
+* Styling: Tailwind CSS with custom design system
+* UI Components: Radix UI components with shadcn/ui
+* Routing: React Router DOM for navigation
+* State Management: React Context for theme management
+🎨 Design System & UI
+3. Theme System
+* Dark/Light Mode: Complete theme toggle functionality with localStorage persistence
+* Color Palette: Professional blue primary (#2563eb) with amber accent (#f59e0b)
+* Typography: Inter font family for modern, clean appearance
+* Responsive Design: Mobile-first approach with desktop and mobile layouts
+4. Layout Architecture
+* Responsive Sidebar: Collapsible on desktop, overlay on mobile
+* Header: Search bar, theme toggle, notifications, user menu
+* Navigation: 7 main sections (Dashboard, Jobs, Candidates, Applications, Interviews, Analytics, Settings)
+* Professional Branding: RecruitPro logo with building icon
+📊 Dashboard Implementation
+5. Real-Time Dashboard
+* Live Statistics: Dynamic counters for jobs, candidates, applications, interviews
+* Recent Activity: Real-time display of latest applications
+* Upcoming Interviews: Scheduled interview tracking
+* Quick Actions: Fast access to common tasks (Post Job, Add Candidate, Schedule Interview)
+* Loading States: Skeleton loading for better UX
+6. Data Integration
+* Database Queries: Real-time data fetching from SQL database
+* Error Handling: Comprehensive error management
+* Status Badges: Color-coded application statuses (applied, reviewing, interview, hired, rejected)
+🔐 Authentication & Security
+7. User Management
+* Protected Routes: Authentication required for all main features
+* Login Flow: Elegant sign-in page with Blink authentication
+* User State: Real-time auth state management with loading states
+* Role-Based Access: Foundation for HR Manager, Recruiter, Admin roles
+📱 Responsive Experience
+8. Mobile Optimization
+* Adaptive Layout: Different layouts for mobile vs desktop
+* Touch-Friendly: Mobile-optimized navigation and interactions
+* Responsive Cards: Grid layouts that adapt to screen size
+* Mobile Menu: Overlay sidebar for mobile devices
+🗄️ Database Schema
+We have a complete SQL database with these tables:
+* Users: Authentication and role management
+* Companies: Organization profiles
+* Job Postings: Job listings with requirements and details
+* Candidates: Candidate profiles with resumes and skills
+* Job Applications: Application tracking with status pipeline
+* Interviews: Interview scheduling and feedback
+🚀 Current Status
+✅ Completed Features:
+1. ✅ Blink SDK client setup for auth and database
+2. ✅ Dark/light mode theme system
+3. ✅ Responsive layout with sidebar and header
+4. ✅ Dashboard with real-time statistics and activity
+5. ✅ Professional design system with Inter fonts
+6. ✅ Mobile-responsive navigation
+7. ✅ Authentication flow with loading states
+🔄 Next Steps (Planned):
+1. 🔄 Job postings management with CRUD operations
+2. 🔄 Candidate database with profiles and search
+3. 🔄 Application tracking system with status pipeline
+4. 🔄 Interview scheduling and management
+5. 🔄 Analytics and reporting features
+6. 🔄 Settings and user management
+💡 Key Features Implemented
+* Professional UI: Clean, modern interface inspired by top-tier products
+* Real-Time Data: Live dashboard updates from SQL database
+* Theme Switching: Seamless dark/light mode toggle
+* Responsive Design: Works perfectly on all device sizes
+* Loading States: Smooth user experience with skeleton loading
+* Error Handling: Robust error management throughout
+* Type Safety: Full TypeScript implementation
+The system is now ready for the next phase of development, where we can build out the individual modules for job management, candidate tracking, and application processing!

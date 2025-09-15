@@ -5,13 +5,15 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
+import com.lankajobshub.model.UserRole;
+import com.lankajobshub.model.UserStatus;
 
 @Entity
 @Table(name = "users")
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @NotBlank(message = "Email is required")
@@ -37,6 +39,28 @@ public class User {
 
     @Column(name = "last_login")
     private LocalDateTime lastLogin;
+
+    // Profile fields
+    @Column(name = "full_name")
+    private String fullName;
+
+    @Column(name = "phone_number")
+    private String phoneNumber;
+
+    @Column(name = "resume_path")
+    private String resumePath;
+
+    @Column(name = "profile_photo_path")
+    private String profilePhotoPath;
+
+    @Column(columnDefinition = "TEXT")
+    private String bio;
+
+    @Column(name = "linkedin_url")
+    private String linkedinUrl;
+
+    @Column(name = "github_url")
+    private String githubUrl;
 
     // Constructors
     public User() {}
@@ -104,21 +128,60 @@ public class User {
         this.lastLogin = lastLogin;
     }
 
-    // Enums
-    public enum UserRole {
-        ADMIN,                  // IT Officer / Admin
-        RECRUITMENT_MANAGER,    // Recruitment Manager
-        HR_ASSISTANT,          // HR Assistant
-        CLIENT_RELATIONS,      // Client Relations Executive
-        HIRING_MANAGER,        // Company Hiring Manager
-        JOB_SEEKER             // Job Seeker
+    public String getFullName() {
+        return fullName;
     }
 
-    public enum UserStatus {
-        ACTIVE,
-        INACTIVE,
-        SUSPENDED,
-        DELETED
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getResumePath() {
+        return resumePath;
+    }
+
+    public void setResumePath(String resumePath) {
+        this.resumePath = resumePath;
+    }
+
+    public String getProfilePhotoPath() {
+        return profilePhotoPath;
+    }
+
+    public void setProfilePhotoPath(String profilePhotoPath) {
+        this.profilePhotoPath = profilePhotoPath;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getLinkedinUrl() {
+        return linkedinUrl;
+    }
+
+    public void setLinkedinUrl(String linkedinUrl) {
+        this.linkedinUrl = linkedinUrl;
+    }
+
+    public String getGithubUrl() {
+        return githubUrl;
+    }
+
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
     }
 
     @Override
@@ -131,4 +194,4 @@ public class User {
                 ", createdDate=" + createdDate +
                 '}';
     }
-} 
+}
