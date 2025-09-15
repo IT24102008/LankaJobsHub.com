@@ -21,7 +21,7 @@
                     <a href="/lankajobshub/analytics/dashboard" class="text-gray-700 hover:text-blue-600">Analytics</a>
                     <div class="relative">
                         <button class="flex items-center text-gray-700 hover:text-blue-600">
-                            <span>${user.email}</span>
+                            <span><c:choose><c:when test="${not empty user.fullName}">${user.fullName}</c:when><c:otherwise>${user.email}</c:otherwise></c:choose></span>
                             <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                             </svg>
@@ -36,7 +36,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Welcome Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, ${user.email}!</h1>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, <c:choose><c:when test="${not empty user.fullName}">${user.fullName}</c:when><c:otherwise>${user.email}</c:otherwise></c:choose>!</h1>
             <p class="text-gray-600">Here's what's happening with your account.</p>
         </div>
 
@@ -115,7 +115,7 @@
                         <div class="space-y-4">
                             <c:forEach items="${recentUsers}" var="userItem">
                                 <div class="border-b border-gray-200 pb-4 last:border-b-0">
-                                    <h4 class="font-medium text-gray-900">${userItem.email}</h4>
+                                    <h4 class="font-medium text-gray-900"><c:choose><c:when test="${not empty userItem.fullName}">${userItem.fullName}</c:when><c:otherwise>${userItem.email}</c:otherwise></c:choose></h4>
                                     <p class="text-sm text-gray-600">${userItem.role.displayName}</p>
                                     <p class="text-xs text-gray-500">Joined ${userItem.createdDate}</p>
                                 </div>

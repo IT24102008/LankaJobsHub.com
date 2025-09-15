@@ -58,7 +58,7 @@
                 <div class="flex items-center space-x-4">
                     <a href="/lankajobshub/dashboard" class="text-gray-700 hover:text-blue-600">Dashboard</a>
                     <a href="/lankajobshub/analytics/dashboard" class="text-blue-600 font-medium">Analytics</a>
-                    <span class="text-gray-700">${user.email}</span>
+                    <span class="text-gray-700"><c:choose><c:when test="${not empty user.fullName}">${user.fullName}</c:when><c:otherwise>${user.email}</c:otherwise></c:choose></span>
                     <a href="/lankajobshub/users/logout" class="text-gray-700 hover:text-blue-600">Logout</a>
                 </div>
             </div>
@@ -69,7 +69,7 @@
         <!-- Header -->
         <div class="mb-8 animate-fade-in">
             <h1 class="text-3xl font-bold text-gray-900 mb-2">Analytics Dashboard</h1>
-            <p class="text-gray-600">Comprehensive insights and performance metrics for ${user.role.displayName}</p>
+            <p class="text-gray-600">Comprehensive insights and performance metrics for <c:choose><c:when test="${not empty user.fullName}">${user.fullName}</c:when><c:otherwise>${user.role.displayName}</c:otherwise></c:choose></p>
         </div>
 
         <!-- Summary Stats -->

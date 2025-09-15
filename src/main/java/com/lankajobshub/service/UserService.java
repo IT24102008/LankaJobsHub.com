@@ -77,9 +77,19 @@ public class UserService implements UserDetailsService {
         User existing = userRepository.findById(user.getId())
                 .orElseThrow(() -> new UserNotFoundException(String.format("User not found with id: %s", user.getId())));
         
+        // Core fields allowed to update
         existing.setEmail(user.getEmail());
         existing.setRole(user.getRole());
         existing.setStatus(user.getStatus());
+
+        // Profile fields
+        existing.setFullName(user.getFullName());
+        existing.setPhoneNumber(user.getPhoneNumber());
+        existing.setBio(user.getBio());
+        existing.setLinkedinUrl(user.getLinkedinUrl());
+        existing.setGithubUrl(user.getGithubUrl());
+        existing.setResumePath(user.getResumePath());
+        existing.setProfilePhotoPath(user.getProfilePhotoPath());
         
         return userRepository.save(existing);
     }
