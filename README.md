@@ -62,10 +62,10 @@ src/
 ## 🛠️ Technology Stack
 
 - **Backend**: Java Spring Boot 3.2.0
-- **Frontend**: JSP with Tailwind CSS
-- **Database**: SQLite (with MySQL backup option)
+- **Frontend**: JSP with Tailwind CSS (JSTL)
+- **Database**: MySQL 8 (Hibernate/JPA)
 - **Styling**: Tailwind CSS
-- **Authentication**: Email/password
+- **Authentication**: Email/password (BCrypt)
 - **File Storage**: Local storage (2MB limit for resumes)
 
 ## 📋 Current Status
@@ -94,6 +94,7 @@ src/
 - Job search and filtering
 - Job status management
 - Company-specific job listings
+- Company selection on post (management users)
 
 #### **3. Application Management**
 - Job application submission
@@ -114,7 +115,7 @@ src/
 
 #### **6. User Roles & Permissions**
 - **ADMIN (IT Officer)**: Full system access, can create Client Relations Executives
-- **CLIENT_RELATIONS_EXECUTIVE**: Company management, can create Company Hiring Managers
+- **CLIENT_RELATIONS_EXECUTIVE**: Company management (create/delete companies), can create Company Hiring Managers
 - **COMPANY_HIRING_MANAGER**: Job posting, can create Recruitment Managers
 - **RECRUITMENT_MANAGER**: Recruitment oversight, can create HR Assistants
 - **HR_ASSISTANT**: Application processing
@@ -132,15 +133,98 @@ src/
 The application uses the following default configuration:
 - **Port**: 8080
 - **Context Path**: /lankajobshub
-- **Database**: SQLite (lankajobshub.db)
+- **Database**: MySQL (schema `LankaJobsHub.com`)
 - **File Upload**: 2MB limit
 - **Upload Directory**: ./uploads/
+- **Hibernate DDL**: `spring.jpa.hibernate.ddl-auto=update`
+- **Open Session In View**: `spring.jpa.open-in-view=true` (to render lazy fields in JSP)
+- **SQL init**: disabled (no schema.sql/data.sql auto-run)
+
+## 🗄️ MySQL Database Setup
+
+### Prerequisites
+- MySQL Server 8.0 or higher installed and running
+- MySQL user with database creation privileges
+
+### Setup Steps
+
+1. **Create MySQL Database**
+   ```bash
+   mysql -u Yowun -p
+   ```
+   Enter your password (admin123) when prompted, then:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS `LankaJobsHub.com`;
+   ```
+
+2. **Database Configuration**
+   The application is configured to use MySQL with the following settings in `application.properties`:
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/LankaJobsHub.com?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+   spring.datasource.username=Yowun
+   spring.datasource.password=admin123
+   spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+   spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+   ```
+
+3. **Initialize Database Schema**
+   - Let Hibernate create/update tables automatically (default `spring.jpa.hibernate.ddl-auto=update`).
+   - If needed, you can run `schema.sql` manually.
+
+4. **Seed Data / Admin Account**
+   - On startup, the app ensures an admin user exists:
+     - Email: `admin@lankajobshub.com`
+     - Password: `admin123`
+     - Status/role are corrected if they drift.
+   - Non-job-seeker accounts (except admin) are purged on startup. Demo jobs and one application are seeded if the jobs table is empty.
+
+### Database Schema
+
+The database includes the following tables with proper relationships:
+
+- **users**: All user accounts with role-based access control
+- **companies**: Company profiles with contact information
+- **jobs**: Job listings with detailed requirements
+- **candidates**: Extended profile for job seekers (linked to users)
+- **job_applications**: Applications with status tracking
+- **interviews**: Interview scheduling and feedback
+
+File storage for CVs and profile photos is managed through file paths stored in the database, with actual files saved in the `./uploads/` directory.
+
+## 🔐 Security Notes
+
+- CSRF is enabled. All POST forms include the hidden CSRF token input.
+- Login username parameter is `email`.
 
 ## 📝 Development Notes
 
 - Optimized for desktop browsers
-- All data stored in SQLite database
-- File uploads stored locally
+- Data stored in MySQL locally (see application.properties)
+- File uploads stored locally under `./uploads/`
+
+## 🌐 Key Endpoints
+
+- Public
+  - `GET /` home
+  - `GET /jobs` list jobs; filters via query params
+  - `GET /jobs/{id}` job detail
+  - `GET /companies/{id}` company profile
+- Authentication
+  - `GET /users/login`, `POST /users/login`
+  - `GET /users/register`, `POST /users/register` (JOB_SEEKER only)
+  - `GET /users/logout`
+- Dashboard
+  - `GET /dashboard` role-based dashboard
+- Jobs (authenticated)
+  - `GET /jobs/post` show post form (management roles)
+  - `POST /jobs/post` create job (requires company)
+- Applications (authenticated)
+  - `GET /applications/apply/{jobId}`
+  - `POST /applications/apply/{jobId}`
+- Companies
+  - `GET /companies` manage (Client Relations Executive)
+  - `POST /companies/create` (CRE)
+  - `POST /companies/{id}/delete` (CRE)
 
 ## 🤝 Contributing
 

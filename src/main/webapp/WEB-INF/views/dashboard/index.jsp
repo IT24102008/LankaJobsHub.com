@@ -231,6 +231,20 @@
                     </a>
                 </c:if>
 
+                <c:if test="${user.role == 'CLIENT_RELATIONS_EXECUTIVE'}">
+                    <a href="/lankajobshub/companies" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="p-2 rounded-full bg-indigo-100 text-indigo-600 mr-3">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M16 3H8a1 1 0 00-1 1v16h10V4a1 1 0 00-1-1z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Manage Companies</p>
+                            <p class="text-sm text-gray-600">Add or remove companies</p>
+                        </div>
+                    </a>
+                </c:if>
+
                 <a href="/lankajobshub/users/profile" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
                     <div class="p-2 rounded-full bg-purple-100 text-purple-600 mr-3">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -115,6 +115,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Main Content -->
             <div class="lg:col-span-2 space-y-6">
+                <!-- Company -->
+                <c:if test="${not empty job.company}">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Company</h2>
+                        <p class="text-gray-800 font-medium">
+                            <a href="/lankajobshub/companies/${job.company.id}" class="text-blue-600 hover:text-blue-800">${job.company.name}</a>
+                        </p>
+                        <c:if test="${not empty job.company.description}">
+                            <p class="text-gray-700 mt-2">${job.company.description}</p>
+                        </c:if>
+                    </div>
+                </c:if>
+
                 <!-- Job Description -->
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h2 class="text-xl font-semibold text-gray-900 mb-4">Job Description</h2>

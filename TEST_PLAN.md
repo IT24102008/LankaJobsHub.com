@@ -27,19 +27,21 @@ Focus on individual components in isolation.
 Test interactions between components.
 
 - Controller-Service-Repository chain for each endpoint.
-- Database integration with PostgreSQL test profile.
+- Database integration with H2 or MySQL test profile.
 - Security configurations and authentication flows.
 
 ## 3. End-to-End Tests
 Simulate user journeys.
 
-- User registration to job application flow.
+- User registration (CSRF token present) to job application flow.
 - Admin dashboard access and analytics viewing.
 - File upload and job search scenarios.
+- Company management by Client Relations Executive (create/delete, CSRF protected).
+- Job posting by management user with company selection.
 - Use Selenium for UI if webapp has frontend, or API chains with RestAssured.
 
 ## Implementation Steps
-- Add dependencies to pom.xml: junit-jupiter, mockito, spring-boot-starter-test, rest-assured.
+- Add dependencies to pom.xml: junit-jupiter, mockito, spring-boot-starter-test, rest-assured, h2 (test scope).
 - Create src/test/java mirroring main structure.
 - Write tests progressively, aiming for 80% coverage.
 

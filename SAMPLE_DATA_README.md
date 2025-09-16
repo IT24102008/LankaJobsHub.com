@@ -4,7 +4,7 @@ This document describes the sample data that has been added to the LankaJobsHub 
 
 ## 📊 **Sample Data Overview**
 
-The application now includes comprehensive sample data for demonstration purposes:
+The application includes minimal, DB-backed seed data for demonstration:
 
 ### 👥 **Users (15 accounts)**
 - **1 Admin (IT Officer)**: Full system access
@@ -14,25 +14,14 @@ The application now includes comprehensive sample data for demonstration purpose
 - **3 HR Assistants**: HR support staff
 - **4 Job Seekers**: Individual applicants
 
-### 🏢 **Companies (5 companies)**
-- TechCorp Lanka (Colombo)
-- Innovate Lanka (Kandy)
-- Digital Solutions (Galle)
-- Talent Hub (Colombo)
-- Career Connect (Jaffna)
+### 🏢 **Companies**
+- `LankaJobsHub Tech` (created on first run if missing)
 
-### 💼 **Jobs (8 positions)**
-- Senior Software Engineer
-- Frontend Developer
-- DevOps Engineer
-- UI/UX Designer
-- Data Scientist
-- Marketing Manager
-- Product Manager
-- Junior Developer
+### 💼 **Jobs**
+- Two sample jobs created on first run if jobs table is empty
 
-### 📝 **Applications (7 applications)**
-- Various job applications from different candidates
+### 📝 **Applications**
+- One sample application created against a seeded job and a JOB_SEEKER
 
 ## 🔐 **Login Credentials**
 
@@ -109,32 +98,28 @@ The application now includes comprehensive sample data for demonstration purpose
 ## 🚀 **How Sample Data Works**
 
 ### **Automatic Initialization**
-The sample data is automatically loaded when the application starts for the first time (when no users exist in the database). This is handled by the `DataInitializer` class.
+On startup the `DataInitializer` ensures the admin user exists and purges all non-`JOB_SEEKER` users except admin. If there are no jobs, it seeds a default company, two jobs, and one application.
 
 ### **Manual Initialization**
 If you need to reset the data or add it manually, you can:
 
-1. **Delete the database file**: `lankajobshub.db`
-2. **Restart the application**: The data will be automatically recreated
-3. **Or run the SQL script**: Use the `data.sql` file in the resources folder
+1. Drop/empty the MySQL schema `LankaJobsHub.com`
+2. Restart the application to allow Hibernate to recreate tables and the initializer to seed minimal data
 
 ## 🎯 **Testing Different User Roles**
 
 ### **As an Admin (IT Officer)**
 - Access all system features
-- Manage users and companies
+- Manage users
 - View all jobs and applications
-- Approve/reject job postings
 - **Create Client Relations Executive accounts**
 
 ### **As a Client Relations Executive**
-- Manage company profiles and relationships
-- Track hiring activity and company performance
+- Manage company profiles (create/delete)
 - **Create Company Hiring Manager accounts**
-- Monitor overall company recruitment success
 
 ### **As a Company Hiring Manager**
-- Post new job openings
+- Post new job openings (select company)
 - View applications for your jobs
 - Manage job status
 - **Create Recruitment Manager accounts**

@@ -115,7 +115,14 @@
                                             <span class="mr-4">💰 ${job.salaryMin != null ? job.salaryMin : 'N/A'} - ${job.salaryMax != null ? job.salaryMax : 'N/A'}</span>
                                             <span>📅 ${job.postedDate}</span>
                                         </div>
-                                        <p class="text-gray-700 mb-4 line-clamp-2">${job.description}</p>
+                                        <p class="text-gray-700 mb-2 line-clamp-2">${job.description}</p>
+                                        <c:if test="${not empty job.company}">
+                                            <p class="text-sm text-gray-600">Company: 
+                                                <a class="text-blue-600 hover:text-blue-800" href="/lankajobshub/companies/${job.company.id}">
+                                                    ${job.company.name}
+                                                </a>
+                                            </p>
+                                        </c:if>
                                         <div class="flex flex-wrap gap-2">
                                             <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">${job.jobType.displayName}</span>
                                             <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">${job.experienceLevel.displayName}</span>

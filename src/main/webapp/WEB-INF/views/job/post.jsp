@@ -39,6 +39,18 @@
             <form action="/lankajobshub/jobs/post" method="post" class="space-y-6">
                 <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <c:if test="${not empty companies}">
+                        <div class="md:col-span-2">
+                            <label for="companyId" class="block text-sm font-medium text-gray-700 mb-2">Company *</label>
+                            <select id="companyId" name="company.id" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select Company</option>
+                                <c:forEach items="${companies}" var="c">
+                                    <option value="${c.id}">${c.name}</option>
+                                </c:forEach>
+                            </select>
+                        </div>
+                    </c:if>
                     <div>
                         <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
                         <input type="text" id="title" name="title" required

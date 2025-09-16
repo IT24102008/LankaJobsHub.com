@@ -2,7 +2,6 @@ package com.lankajobshub.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -67,6 +66,7 @@ public class Job {
     @Column(nullable = false)
     private LocalDateTime postedDate = LocalDateTime.now();
 
+    @Column(name = "closing_date")
     private LocalDateTime deadline;
 
     @Column(nullable = false)

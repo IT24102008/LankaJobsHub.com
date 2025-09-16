@@ -21,13 +21,13 @@ The LankaJobsHub.com web application has been successfully implemented with all 
 
 #### **Backend Architecture**
 - **Framework**: Spring Boot 3.2.0
-- **Database**: SQLite with JPA/Hibernate
-- **Security**: Spring Security with BCrypt
+- **Database**: MySQL 8 with JPA/Hibernate (DDL auto=update)
+- **Security**: Spring Security with BCrypt; CSRF enabled; Open Session In View for JSP
 - **File Storage**: Local storage with validation
 - **Build Tool**: Maven
 
 #### **Frontend Technology**
-- **Templates**: JSP with JSTL
+- **Templates**: JSP with JSTL (core + fn)
 - **Styling**: Tailwind CSS
 - **Charts**: Chart.js with animations
 - **Responsive**: Mobile-first design
@@ -61,10 +61,10 @@ ADMIN → CLIENT_RELATIONS_EXECUTIVE → COMPANY_HIRING_MANAGER → RECRUITMENT_
 - **Storage Management**: Organized file structure
 
 #### **4. Complete CRUD Operations**
-- **Jobs**: Create, read, update, delete with status management
+- **Jobs**: Create, read, update, delete with status management; company selection at post
 - **Applications**: Submit, review, update status, withdraw
 - **Users**: Register, profile management, role-based creation
-- **Companies**: Profile management and status updates
+- **Companies**: Public profile; Client Relations Executive can create/delete; manage page
 
 ### 🎨 **User Experience Features**
 
@@ -121,18 +121,16 @@ ADMIN → CLIENT_RELATIONS_EXECUTIVE → COMPANY_HIRING_MANAGER → RECRUITMENT_
 - **4 Job Seekers**: john.doe@email.com, jane.smith@email.com, mike.wilson@email.com, sarah.jones@email.com
 
 #### **Sample Content**
-- **5 Companies**: TechCorp Lanka, Innovate Lanka, Digital Solutions, Talent Hub, Career Connect
-- **8 Jobs**: Various positions across different industries
-- **7 Applications**: Sample job applications for testing
+- Seeded on first run if no jobs exist: default company `LankaJobsHub Tech`, two active jobs, one sample application.
 
 ### 🚀 **Deployment Ready**
 
 #### **Configuration**
 - **Port**: 8080
 - **Context Path**: /lankajobshub
-- **Database**: SQLite (production-ready)
+- **Database**: MySQL 8 (local dev)
 - **File Upload**: 2MB limit
-- **Logging**: Comprehensive debug logging
+- **Logging**: Debug logging for Hibernate and Security
 
 #### **Running the Application**
 ```bash
@@ -146,9 +144,8 @@ mvn spring-boot:run
 http://localhost:8080/lankajobshub
 ```
 
-### 📋 **Missing Features (As Requested)**
-- ❌ Email notifications (skipped as requested)
-- ❌ SMS alerts (skipped as requested)
+### 📋 **Notes**
+- Email notifications are stubbed with try/catch; errors do not block flows.
 
 ### 🎯 **Business Value Delivered**
 

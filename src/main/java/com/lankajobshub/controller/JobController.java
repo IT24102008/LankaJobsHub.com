@@ -7,6 +7,8 @@ import com.lankajobshub.model.ExperienceLevel;
 import com.lankajobshub.model.User;
 import com.lankajobshub.model.UserRole;
 import com.lankajobshub.service.JobService;
+import com.lankajobshub.model.Company;
+import com.lankajobshub.repository.CompanyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,6 +24,9 @@ public class JobController {
 
     @Autowired
     private JobService jobService;
+
+    @Autowired
+    private CompanyRepository companyRepository;
 
     @GetMapping
     public String listJobs(Model model, 
@@ -61,6 +66,10 @@ public class JobController {
         model.addAttribute("job", new Job());
         model.addAttribute("jobTypes", JobType.values());
         model.addAttribute("experienceLevels", ExperienceLevel.values());
+        // Provide companies for management users to select from
+        if (user.getRole() != UserRole.JOB_SEEKER) {
+            model.addAttribute("companies", companyRepository.findAll());
+        }
         return "job/post";
     }
 
@@ -72,6 +81,20 @@ public class JobController {
             User user = (User) session.getAttribute("user");
             if (user == null) {
                 return "redirect:/users/login";
+            }
+
+            // Set or resolve company (schema requires company_id NOT NULL)
+            if (job.getCompany() == null) {
+                Company company = companyRepository.findByName("LankaJobsHub Tech").orElseGet(() -> {
+                    Company c = new Company();
+                    c.setName("LankaJobsHub Tech");
+                    c.setContactPerson("Admin Team");
+                    return companyRepository.save(c);
+                });
+                job.setCompany(company);
+            } else if (job.getCompany().getId() != null) {
+                // Resolve to a managed entity by id
+                companyRepository.findById(job.getCompany().getId()).ifPresent(job::setCompany);
             }
 
             Job postedJob = jobService.createJob(job, user.getId());
