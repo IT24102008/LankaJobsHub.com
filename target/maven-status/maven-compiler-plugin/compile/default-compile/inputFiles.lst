@@ -27,6 +27,7 @@
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/model/User.java
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/model/JobStatus.java
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/controller/AnalyticsController.java
+/Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/controller/CompanyController.java
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/controller/JobController.java
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/model/JobType.java
 /Users/yowunpansilu/Documents/LankaJobsHub.com/LankaJobsHub.com/src/main/java/com/lankajobshub/exception/GlobalExceptionHandler.java
