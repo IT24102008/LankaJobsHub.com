@@ -161,7 +161,7 @@ The application uses the following default configuration:
    The application is configured to use MySQL with the following settings in `application.properties`:
    ```properties
    spring.datasource.url=jdbc:mysql://localhost:3306/LankaJobsHub.com?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
-   spring.datasource.username=Yowun
+   spring.datasource.username=Root
    spring.datasource.password=admin123
    spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
    spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
@@ -228,4 +228,4 @@ File storage for CVs and profile photos is managed through file paths stored in 
 
 ## 🤝 Contributing
 
-This is a group project for SE2030 - Software Engineering Year 2 Semester 1 (2025).
+This is a group project for SE2030 PGNO 151 - Software Engineering Year 2 Semester 1 (2025).
