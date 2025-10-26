@@ -150,7 +150,7 @@ The application uses the following default configuration:
 
 1. **Create MySQL Database**
    ```bash
-   mysql -u Yowun -p
+   mysql -u Root -p
    ```
    Enter your password (admin123) when prompted, then:
    ```sql
